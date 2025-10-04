@@ -2,14 +2,24 @@ import { Link } from "react-router-dom";
 
 export default function Home() {
   return (
-    <div>
-      <h1> Voici la HOME</h1>
+    <div className="home container">
+      <h1>Bienvenue dans la Library</h1>
 
       {/* Lien vers la page Books ("/books") */}
-      {/* Quand l’utilisateur clique, il sera redirigé vers la boutique */}
       <Link to="/books">
-        <button>VOIR LA BOUTIQUE</button>
+        <button style={{ marginTop: "25px", marginBottom: "25px" }}>Voir la boutique</button>
       </Link>
+
+      <p>
+        © {new Date().getFullYear()} Florian Vidal | Webdev Toolkit |{" "}
+        <a
+          href="https://portfolio-florian-vidal.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Portfolio
+        </a>
+      </p>
     </div>
   );
 }

@@ -1,7 +1,5 @@
 import axios from "axios";
-
 import { useEffect, useState } from "react";
-
 import { Link } from "react-router-dom";
 
 // Composant Books : il reçoit panier et setPanier en props depuis App.jsx
@@ -19,12 +17,12 @@ export default function Books({ panier, setPanier }) {
         const res = await axios.get("http://localhost:3000/books");
         setBooks(res.data); // On stocke la réponse dans le state "books"
       } catch (error) {
-        console.error(error.message); 
+        console.error(error.message);
       }
     };
 
-    fetchData(); 
-  }, []); 
+    fetchData();
+  }, []);
 
   // Création du filtre pour la barre de recherche :
   // On garde uniquement les livres dont le titre contient le texte de "search"
@@ -53,13 +51,16 @@ export default function Books({ panier, setPanier }) {
   };
 
   return (
-    <div>
-      <h1>Voici la liste des livres</h1>
+    <div className="books container">
+      <div className="mini-header">
+        <h1>Voici la liste des livres</h1>
+        <Link to="/">Retour vers la Home</Link>
+      </div>
 
-      {/* Barre de recherche (input contrôlé) */}
+      {/* Barre de recherche */}
       <input
         type="text"
-        placeholder="Rechercher des livres"
+        placeholder="Rechercher un livre"
         value={search}
         onChange={(event) => {
           setSearch(event.target.value); // met à jour le state à chaque frappe
@@ -68,15 +69,17 @@ export default function Books({ panier, setPanier }) {
 
       {/* Lien vers la page Panier */}
       <Link to="/panier">
-        <button>Voir mon panier ({panier.length})</button>
+        <button style={{ marginBottom: "25px" }}>
+          Voir mon panier ({panier.length})
+        </button>
       </Link>
 
       {/* Boucle sur la liste filtrée des livres */}
       {filteredBooks.map((book) => {
         return (
-          <div key={book._id}>
+          <div className="book-card" key={book._id}>
             <h2>
-              {book.title} - {book.price}€
+              {book.title} : {book.price}€
             </h2>
 
             {/* Bouton pour ajouter le livre au panier */}

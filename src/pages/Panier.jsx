@@ -17,16 +17,20 @@ export default function Panier({ panier, setPanier }) {
     const fetchData = async () => {
       try {
         const res = await axios.get("http://localhost:3000/offers");
+        console.log("Offres récupérées :", res.data);
         setOffers(res.data);
       } catch (error) {
-        console.error("Erreur lors de la récupération des offres :", error.message);
+        console.error(
+          "Erreur lors de la récupération des offres :",
+          error.message
+        );
       }
     };
 
     fetchData();
   }, []);
 
-   // 3. Créer une variable pour stocker le meilleur prix trouvé
+  // 3. Créer une variable pour stocker le meilleur prix trouvé
   let bestPrice = total;
 
   // 4. Parcourir chaque offre
@@ -53,7 +57,7 @@ export default function Panier({ panier, setPanier }) {
   });
 
   return (
-    <div>
+    <div className="container">
       <h1>Mon Panier</h1>
 
       {/* Si le panier est vide => on affiche un message */}
@@ -64,40 +68,44 @@ export default function Panier({ panier, setPanier }) {
           {/* Sinon on parcourt le panier et on affiche chaque livre */}
           {panier.map((book) => {
             return (
-              <div key={book._id}>
-                {book.title} - {book.price}€ (x{book.quantity})
+              <div className="panier-item" key={book._id}>
+                {book.title} = {book.price}€ (x{book.quantity})
               </div>
             );
           })}
 
           {/* Affichage du total du panier */}
-          <h3>
+          <p className="total">
             Total brut :{" "}
             {panier.reduce(
               // à chaque tour, on ajoute (prix * quantité) de l’article au total
-              (total, book) => total + book.price * book.quantity, 
+              (total, book) => total + book.price * book.quantity,
               0 // valeur initiale = 0
             )}
             €
-          </h3>
+          </p>
 
           {/* Total après réduction */}
-          <div>
-            <h2>Après reduction</h2>
-            <p>Réduction de {total - bestPrice}€</p>
-            <h3>Total final : {bestPrice}€</h3>
-          </div>
+          {offers.length > 0 && (
+            <div className="reduction">
+              <p>Réduction de {total - bestPrice}€</p>
+              <br />
+              <h3>Total final : {bestPrice}€</h3>
+            </div>
+          )}
         </>
       )}
 
       {/* Bouton pour vider entièrement le panier */}
-      <button
-        onClick={() => {
-          setPanier([]); // On remet le panier à un tableau vide
-        }}
-      >
-        Vider le panier
-      </button>
+      <div className="actions">
+        <button className="secondary"
+          onClick={() => {
+            setPanier([]); // On remet le panier à un tableau vide
+          }}
+        >
+          Vider le panier
+        </button>
+      </div>
 
       {/* Lien retour vers la page Books */}
       <Link to="/books">
